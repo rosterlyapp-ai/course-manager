@@ -1,0 +1,16 @@
+{% extends 'participant/base.html' %}
+
+{% block title %}Already Declined{% endblock %}
+
+{% block content %}
+<div class="main-card">
+    <div class="card text-center">
+        <div class="card-body py-5">
+            <i class="bi bi-info-circle text-info" style="font-size: 4rem;"></i>
+            <h3 class="mt-4">Already Recorded</h3>
+            <p class="text-muted">You have already indicated that you will not be attending <strong>{{ person.course.name }}</strong>.</p>
+            <p class="text-muted">If your plans have changed and you would like to attend, please contact the organizers.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

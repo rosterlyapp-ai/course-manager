@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #dc3545; color: white; padding: 20px; text-align: center; }
+        .content { padding: 30px; background: #fff; }
+        .notice { background: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hotel Booking Deadline Passed</h1>
+        </div>
+        <div class="content">
+            <p>Dear {{ first_name }},</p>
+
+            <div class="notice">
+                <p><strong>The deadline to request a hotel room for {{ course_name }} has passed.</strong></p>
+            </div>
+
+            <p>Unfortunately, since we did not receive your hotel preferences in time, we will not be able to book a hotel room for you through the course.</p>
+
+            <p>If you still need accommodation, you will need to make your own arrangements. We recommend booking as soon as possible as rooms may fill up quickly.</p>
+
+            <p>If you have any questions or believe this is an error, please contact us immediately.</p>
+
+            <p>Thank you for your understanding.</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated message. Please do not reply directly to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

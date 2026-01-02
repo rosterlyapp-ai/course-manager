@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #ffc107; color: #333; padding: 20px; text-align: center; }
+        .content { padding: 30px; background: #fff; }
+        .button { display: inline-block; padding: 12px 30px; background: #0d6efd; color: white; text-decoration: none; border-radius: 5px; }
+        .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Reminder: Complete Your Information</h1>
+        </div>
+        <div class="content">
+            <p>Dear {{ first_name }},</p>
+
+            <p>This is a friendly reminder to complete your registration information for <strong>{{ course_name }}</strong>.</p>
+
+            <p>We still need some information from you. Please take a moment to complete your form:</p>
+
+            <p style="text-align: center;">
+                <a href="{{ form_link }}" class="button">Complete Your Form</a>
+            </p>
+
+            <p>If you have any questions, please don't hesitate to contact us.</p>
+
+            <p>Thank you for your prompt attention to this matter!</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated reminder. Please do not reply directly to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

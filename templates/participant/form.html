@@ -1,0 +1,158 @@
+{% extends 'participant/base.html' %}
+
+{% block title %}{{ course.name }} - Registration Form{% endblock %}
+
+{% block content %}
+<div class="main-card">
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">{{ course.name }}</h4>
+        </div>
+        <div class="card-body">
+            <p class="mb-0">Welcome, <strong>{{ person.full_name }}</strong>! Please complete the information below.</p>
+            {% if course.description %}
+            <p class="text-muted mt-2 mb-0">{{ course.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if has_required_incomplete %}
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> Please complete all required fields marked with <span class="text-danger">*</span>
+    </div>
+    {% endif %}
+
+    <!-- Information Form Section -->
+    <div class="form-section">
+        <h5 class="mb-4"><i class="bi bi-person-lines-fill"></i> Your Information</h5>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in info_form %}
+            <div class="mb-3">
+                <label class="form-label{% if field.field.required %} required-field{% endif %}" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="text-danger small">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" name="action" value="save_info" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> Save Information
+            </button>
+        </form>
+    </div>
+
+    <!-- Hotel Section -->
+    {% if hotel_form %}
+    <div class="form-section">
+        <h5 class="mb-4"><i class="bi bi-building"></i> Hotel Accommodation</h5>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label required-field">{{ hotel_form.hotel_needed.label }}</label>
+                {{ hotel_form.hotel_needed }}
+                {% if hotel_form.hotel_needed.errors %}
+                <div class="text-danger small">{{ hotel_form.hotel_needed.errors }}</div>
+                {% endif %}
+            </div>
+
+            {% if hotel_form.hotel_nights %}
+            <div class="mb-3" id="hotel-nights-section">
+                <label class="form-label">{{ hotel_form.hotel_nights.label }}</label>
+                {{ hotel_form.hotel_nights }}
+                {% if hotel_form.hotel_nights.errors %}
+                <div class="text-danger small">{{ hotel_form.hotel_nights.errors }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if hotel_form.errors %}
+            <div class="alert alert-danger">
+                {% for error in hotel_form.non_field_errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <button type="submit" name="action" value="save_hotel" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> Save Hotel Preferences
+            </button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- File Upload Section -->
+    <div class="form-section">
+        <h5 class="mb-4"><i class="bi bi-cloud-upload"></i> Upload Files</h5>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label" for="id_file-files">Upload Documents</label>
+                <input type="file" class="form-control" id="id_file-files" name="file-files" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+                <div class="form-text">
+                    Allowed types: PDF, DOC, DOCX, TXT, JPG, PNG (max 10MB per file)
+                </div>
+            </div>
+
+            <button type="submit" name="action" value="upload_files" class="btn btn-outline-primary">
+                <i class="bi bi-upload"></i> Upload Files
+            </button>
+        </form>
+    </div>
+
+    <!-- Status Summary -->
+    <div class="form-section bg-light">
+        <h6><i class="bi bi-check2-square"></i> Your Status</h6>
+        <ul class="list-unstyled mb-0">
+            <li>
+                <i class="bi {% if person.status == 'confirmed' %}bi-check-circle text-success{% else %}bi-circle text-muted{% endif %}"></i>
+                Attendance: {{ person.get_status_display }}
+            </li>
+            {% if course.hotel_nights %}
+            <li>
+                <i class="bi {% if person.hotel_status == 'confirmed' %}bi-check-circle text-success{% elif person.hotel_status == 'not_needed' %}bi-dash-circle text-secondary{% else %}bi-circle text-warning{% endif %}"></i>
+                Hotel: {{ person.get_hotel_status_display }}
+                {% if person.hotel_nights_requested %}
+                ({{ person.hotel_nights_requested|join:", " }})
+                {% endif %}
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const hotelNeeded = document.querySelectorAll('input[name="hotel-hotel_needed"]');
+    const nightsSection = document.getElementById('hotel-nights-section');
+
+    if (hotelNeeded.length && nightsSection) {
+        function toggleNights() {
+            const selected = document.querySelector('input[name="hotel-hotel_needed"]:checked');
+            if (selected && selected.value === 'yes') {
+                nightsSection.style.display = 'block';
+            } else {
+                nightsSection.style.display = 'none';
+            }
+        }
+
+        hotelNeeded.forEach(function(radio) {
+            radio.addEventListener('change', toggleNights);
+        });
+
+        toggleNights();
+    }
+});
+</script>
+{% endblock %}

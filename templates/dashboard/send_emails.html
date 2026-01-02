@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Send Emails - Course Manager{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'course_detail' course.pk %}">{{ course.name }}</a></li>
+        <li class="breadcrumb-item active">Send Emails</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-envelope"></i> Send Attendance Request Emails</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> This will send the <strong>Attendance Request</strong> email to the selected recipients.
+                    Each person will receive a unique link to confirm or decline their attendance.
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <h6>Select Recipients</h6>
+                        {{ form.recipients }}
+                    </div>
+
+                    <div class="mb-4">
+                        <h6>Include</h6>
+                        <div class="form-check">
+                            {{ form.include_participants }}
+                            <label class="form-check-label" for="{{ form.include_participants.id_for_label }}">
+                                Participants ({{ course.get_participants.count }})
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            {{ form.include_faculty }}
+                            <label class="form-check-label" for="{{ form.include_faculty.id_for_label }}">
+                                Faculty ({{ course.get_faculty.count }})
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> <strong>Review before sending!</strong>
+                        <br>Make sure your email template is configured correctly.
+                        <a href="{% url 'email_template_edit' course.pk 'attendance' %}">Review template</a>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'course_detail' course.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> Send Emails
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

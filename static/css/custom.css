@@ -1,0 +1,71 @@
+/* Custom styles for Course Manager */
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Tables */
+.table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+}
+
+/* Buttons */
+.btn-group-sm > .btn {
+    font-size: 0.8rem;
+}
+
+/* Status badges */
+.status-pending { color: #ffc107; }
+.status-confirmed { color: #198754; }
+.status-declined { color: #dc3545; }
+
+/* Required field indicator */
+.required-field::after {
+    content: " *";
+    color: #dc3545;
+}
+
+/* Form sections */
+.form-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Breadcrumb styling */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+/* Border dashed for missing templates */
+.border-dashed {
+    border-style: dashed !important;
+}
+
+/* Alert customization */
+.alert {
+    border: none;
+    border-radius: 8px;
+}
+
+/* Navbar brand styling */
+.navbar-brand {
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    color: #6c757d;
+}

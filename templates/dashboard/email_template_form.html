@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Edit Email Template - Course Manager{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'course_detail' course.pk %}">{{ course.name }}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'email_templates_list' course.pk %}">Email Templates</a></li>
+        <li class="breadcrumb-item active">{{ template_type_display }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Edit: {{ template_type_display }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'email_templates_list' course.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> Save Template
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-info-circle"></i> Available Variables</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li><code>{{ "{{" }} first_name {{ "}}" }}</code> - First name</li>
+                    <li><code>{{ "{{" }} last_name {{ "}}" }}</code> - Last name</li>
+                    <li><code>{{ "{{" }} full_name {{ "}}" }}</code> - Full name</li>
+                    <li><code>{{ "{{" }} email {{ "}}" }}</code> - Email address</li>
+                    <li><code>{{ "{{" }} course_name {{ "}}" }}</code> - Course name</li>
+                    <li><code>{{ "{{" }} course_description {{ "}}" }}</code> - Description</li>
+                    <li><code>{{ "{{" }} form_link {{ "}}" }}</code> - Link to form</li>
+                    <li><code>{{ "{{" }} hotel_dates {{ "}}" }}</code> - Hotel dates</li>
+                    <li><code>{{ "{{" }} start_date {{ "}}" }}</code> - Start date</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-lightbulb"></i> Tips</h6>
+            </div>
+            <div class="card-body">
+                <ul class="small mb-0">
+                    <li>Use HTML for formatting (e.g., <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>)</li>
+                    <li>Test emails after editing</li>
+                    <li>Keep subject lines concise</li>
+                    <li>Include a clear call-to-action</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

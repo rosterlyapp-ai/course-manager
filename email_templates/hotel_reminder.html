@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #17a2b8; color: white; padding: 20px; text-align: center; }
+        .content { padding: 30px; background: #fff; }
+        .button { display: inline-block; padding: 12px 30px; background: #0d6efd; color: white; text-decoration: none; border-radius: 5px; }
+        .dates { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }
+        .warning { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hotel Booking Reminder</h1>
+        </div>
+        <div class="content">
+            <p>Dear {{ first_name }},</p>
+
+            <p>This is a reminder to indicate your hotel room needs for <strong>{{ course_name }}</strong>.</p>
+
+            <div class="dates">
+                <strong>Available nights:</strong><br>
+                {{ hotel_dates }}
+            </div>
+
+            <p>Please let us know if you need a hotel room and for which nights:</p>
+
+            <p style="text-align: center;">
+                <a href="{{ form_link }}" class="button">Update Hotel Preferences</a>
+            </p>
+
+            <p class="warning">Important: If you do not respond, we may not be able to book a room for you.</p>
+
+            <p>Thank you!</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated reminder. Please do not reply directly to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

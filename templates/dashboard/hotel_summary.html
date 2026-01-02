@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Hotel Summary - Course Manager{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'course_detail' course.pk %}">{{ course.name }}</a></li>
+        <li class="breadcrumb-item active">Hotel Summary</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Hotel Summary</h1>
+    <a href="{% url 'export_hotel_summary' course.pk %}" class="btn btn-success">
+        <i class="bi bi-file-earmark-excel"></i> Export to Excel
+    </a>
+</div>
+
+{% if nights_data %}
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar3"></i> Rooms Per Night</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th class="text-center">Participants</th>
+                            <th class="text-center">Faculty</th>
+                            <th class="text-center">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for night in nights_data %}
+                        <tr>
+                            <td>{{ night.date }}</td>
+                            <td class="text-center">{{ night.participants }}</td>
+                            <td class="text-center">{{ night.faculty }}</td>
+                            <td class="text-center"><strong>{{ night.total }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ol"></i> Stay Sequences</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Sequence</th>
+                            <th class="text-center">Participants</th>
+                            <th class="text-center">Faculty</th>
+                            <th class="text-center">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for seq in sequences_data %}
+                        <tr>
+                            <td>{{ seq.name }}</td>
+                            <td class="text-center">{{ seq.participants }}</td>
+                            <td class="text-center">{{ seq.faculty }}</td>
+                            <td class="text-center"><strong>{{ seq.total }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Overview -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Hotel Status Overview</h5>
+    </div>
+    <div class="card-body">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <h3 class="text-success">{{ course.people.filter.hotel_status__exact:'confirmed'.count }}</h3>
+                <p class="text-muted">Confirmed</p>
+            </div>
+            <div class="col-md-3">
+                <h3 class="text-warning">{{ course.people.filter.hotel_status__exact:'pending'.count }}</h3>
+                <p class="text-muted">Pending</p>
+            </div>
+            <div class="col-md-3">
+                <h3 class="text-secondary">{{ course.people.filter.hotel_status__exact:'not_needed'.count }}</h3>
+                <p class="text-muted">Not Needed</p>
+            </div>
+            <div class="col-md-3">
+                <h3 class="text-danger">{{ course.people.filter.hotel_status__exact:'cutoff'.count }}</h3>
+                <p class="text-muted">Cutoff</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> No hotel nights configured for this course.
+    <a href="{% url 'course_edit' course.pk %}">Edit the course</a> to add hotel nights.
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{% url 'course_detail' course.pk %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Course
+    </a>
+</div>
+{% endblock %}

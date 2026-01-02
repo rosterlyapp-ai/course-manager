@@ -1,0 +1,26 @@
+# Django and core
+Django>=5.0,<6.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.0
+gunicorn>=21.2.0
+whitenoise>=6.6.0
+
+# Authentication
+django-allauth>=0.60.0
+
+# Background tasks
+django-q2>=1.6.0
+
+# Excel handling
+openpyxl>=3.1.2
+pandas>=2.1.0
+
+# Email
+python-magic>=0.4.27
+
+# Forms and utilities
+django-crispy-forms>=2.1
+crispy-bootstrap5>=2024.2
+
+# Development
+dj-database-url>=2.1.0

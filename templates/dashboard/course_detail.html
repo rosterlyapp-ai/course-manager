@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} - Course Manager{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item active">{{ course.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1>{{ course.name }}</h1>
+        <p class="text-muted">{{ course.description }}</p>
+    </div>
+    <div class="btn-group">
+        <a href="{% url 'course_edit' course.pk %}" class="btn btn-outline-secondary">
+            <i class="bi bi-pencil"></i> Edit
+        </a>
+        <a href="{% url 'course_delete' course.pk %}" class="btn btn-outline-danger">
+            <i class="bi bi-trash"></i> Delete
+        </a>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="btn-group flex-wrap" role="group">
+                    <a href="{% url 'upload_people' course.pk %}" class="btn btn-outline-primary">
+                        <i class="bi bi-upload"></i> Upload People
+                    </a>
+                    <a href="{% url 'person_add' course.pk %}" class="btn btn-outline-primary">
+                        <i class="bi bi-person-plus"></i> Add Person
+                    </a>
+                    <a href="{% url 'send_emails' course.pk %}" class="btn btn-outline-success">
+                        <i class="bi bi-envelope"></i> Send Emails
+                    </a>
+                    <a href="{% url 'questions_list' course.pk %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-list-check"></i> Questions
+                    </a>
+                    <a href="{% url 'email_templates_list' course.pk %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-file-text"></i> Email Templates
+                    </a>
+                    <a href="{% url 'form_preview' course.pk %}" class="btn btn-outline-info">
+                        <i class="bi bi-eye"></i> Preview Form
+                    </a>
+                    <a href="{% url 'hotel_summary' course.pk %}" class="btn btn-outline-warning">
+                        <i class="bi bi-building"></i> Hotel Summary
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Export Options -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Export Data</h5>
+            </div>
+            <div class="card-body">
+                <div class="btn-group" role="group">
+                    <a href="{% url 'export_participants' course.pk %}" class="btn btn-outline-success">
+                        <i class="bi bi-file-earmark-excel"></i> Export Participants
+                    </a>
+                    <a href="{% url 'export_faculty' course.pk %}" class="btn btn-outline-success">
+                        <i class="bi bi-file-earmark-excel"></i> Export Faculty
+                    </a>
+                    <a href="{% url 'export_all' course.pk %}" class="btn btn-outline-success">
+                        <i class="bi bi-file-earmark-excel"></i> Export All
+                    </a>
+                    <a href="{% url 'export_hotel_summary' course.pk %}" class="btn btn-outline-success">
+                        <i class="bi bi-file-earmark-excel"></i> Export Hotel Summary
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Participants Section -->
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-people"></i> Participants
+            <span class="badge bg-primary">{{ participant_stats.total }}</span>
+        </h5>
+        <div>
+            <span class="badge bg-warning">Pending: {{ participant_stats.pending }}</span>
+            <span class="badge bg-success">Confirmed: {{ participant_stats.confirmed }}</span>
+            <span class="badge bg-danger">Declined: {{ participant_stats.declined }}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if participants %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Hotel</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for person in participants %}
+                    <tr>
+                        <td>{{ person.last_name }}, {{ person.first_name }}</td>
+                        <td>{{ person.email }}</td>
+                        <td>
+                            <span class="badge {% if person.status == 'confirmed' %}bg-success{% elif person.status == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{ person.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge {% if person.hotel_status == 'confirmed' %}bg-success{% elif person.hotel_status == 'not_needed' %}bg-secondary{% elif person.hotel_status == 'cutoff' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ person.get_hotel_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'person_edit' course.pk person.pk %}" class="btn btn-outline-secondary" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'person_delete' course.pk person.pk %}" class="btn btn-outline-danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-3">No participants yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Faculty Section -->
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-person-badge"></i> Faculty
+            <span class="badge bg-primary">{{ faculty_stats.total }}</span>
+        </h5>
+        <div>
+            <span class="badge bg-warning">Pending: {{ faculty_stats.pending }}</span>
+            <span class="badge bg-success">Confirmed: {{ faculty_stats.confirmed }}</span>
+            <span class="badge bg-danger">Declined: {{ faculty_stats.declined }}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if faculty %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Hotel</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for person in faculty %}
+                    <tr>
+                        <td>{{ person.last_name }}, {{ person.first_name }}</td>
+                        <td>{{ person.email }}</td>
+                        <td>
+                            <span class="badge {% if person.status == 'confirmed' %}bg-success{% elif person.status == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{ person.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge {% if person.hotel_status == 'confirmed' %}bg-success{% elif person.hotel_status == 'not_needed' %}bg-secondary{% elif person.hotel_status == 'cutoff' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ person.get_hotel_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'person_edit' course.pk person.pk %}" class="btn btn-outline-secondary" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'person_delete' course.pk person.pk %}" class="btn btn-outline-danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-3">No faculty yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Course Info -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Course Information</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Start Date</dt>
+            <dd class="col-sm-9">{{ course.start_date|default:"Not set" }}</dd>
+
+            <dt class="col-sm-3">Hotel Nights</dt>
+            <dd class="col-sm-9">
+                {% if course.hotel_nights %}
+                    {{ course.hotel_nights|join:", " }}
+                {% else %}
+                    Not configured
+                {% endif %}
+            </dd>
+
+            <dt class="col-sm-3">Info Reminder Limit</dt>
+            <dd class="col-sm-9">{{ course.info_reminder_max }} reminders</dd>
+
+            <dt class="col-sm-3">Hotel Reminder Limit</dt>
+            <dd class="col-sm-9">{{ course.hotel_reminder_weeks }} weeks</dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">
+                {% if course.is_active %}
+                <span class="badge bg-success">Active</span>
+                {% else %}
+                <span class="badge bg-secondary">Inactive</span>
+                {% endif %}
+            </dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

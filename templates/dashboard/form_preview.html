@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Form Preview - Course Manager{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'course_detail' course.pk %}">{{ course.name }}</a></li>
+        <li class="breadcrumb-item active">Form Preview</li>
+    </ol>
+</nav>
+
+<div class="alert alert-warning">
+    <i class="bi bi-eye"></i> <strong>Preview Mode</strong> - This is how the form will appear to participants.
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ course.name }}</h4>
+            </div>
+            <div class="card-body">
+                {% if course.description %}
+                <p class="lead">{{ course.description }}</p>
+                <hr>
+                {% endif %}
+
+                <h5 class="mb-3">Information Form</h5>
+
+                {% if questions %}
+                <form>
+                    {% for question in questions %}
+                    <div class="mb-3">
+                        <label class="form-label{% if question.required %} required-field{% endif %}">
+                            {{ question.text }}
+                        </label>
+
+                        {% if question.question_type == 'text' %}
+                        <input type="text" class="form-control" disabled placeholder="Text input">
+
+                        {% elif question.question_type == 'textarea' %}
+                        <textarea class="form-control" rows="3" disabled placeholder="Long text input"></textarea>
+
+                        {% elif question.question_type == 'select' %}
+                        <select class="form-select" disabled>
+                            <option>-- Select --</option>
+                            {% for option in question.options %}
+                            <option>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+
+                        {% elif question.question_type == 'radio' %}
+                        {% for option in question.options %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" disabled>
+                            <label class="form-check-label">{{ option }}</label>
+                        </div>
+                        {% endfor %}
+
+                        {% elif question.question_type == 'checkbox' %}
+                        {% for option in question.options %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" disabled>
+                            <label class="form-check-label">{{ option }}</label>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </form>
+                {% else %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> No questions configured yet.
+                    <a href="{% url 'question_add' course.pk %}">Add questions</a> to see them here.
+                </div>
+                {% endif %}
+
+                {% if course.hotel_nights %}
+                <hr>
+                <h5 class="mb-3">Hotel Accommodation</h5>
+
+                <div class="mb-3">
+                    <label class="form-label required-field">Do you need a hotel room?</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" disabled>
+                        <label class="form-check-label">Yes</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" disabled>
+                        <label class="form-check-label">No</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Which nights do you need?</label>
+                    {% for night in course.hotel_nights %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" disabled>
+                        <label class="form-check-label">{{ night }}</label>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <hr>
+                <h5 class="mb-3">File Upload</h5>
+                <div class="mb-3">
+                    <label class="form-label">Upload documents</label>
+                    <input type="file" class="form-control" disabled>
+                    <div class="form-text">Allowed: PDF, DOC, DOCX, TXT, JPG, PNG (max 10MB)</div>
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-primary btn-lg" disabled>Save (Preview Only)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 text-center">
+    <a href="{% url 'course_detail' course.pk %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Course
+    </a>
+    <a href="{% url 'questions_list' course.pk %}" class="btn btn-outline-primary">
+        <i class="bi bi-pencil"></i> Edit Questions
+    </a>
+</div>
+{% endblock %}
